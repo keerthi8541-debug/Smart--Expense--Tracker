@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Expense Tracker</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #24145f, #7556dc);
+        }
+
+        .login-box {
+            width: 380px;
+            max-width: 90%;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #0003;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4932a8;
+            margin: 15px 0 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 9px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #6548db;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: linear-gradient(135deg, #4932a8, #9278f5);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #777;
+        }
+
+        .footer a {
+            color: #6045c5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            color: red;
+            text-align: center;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">💰</div>
+
+    <h1>SmartTrack</h1>
+
+    <p class="subtitle">Smart Expense Tracker</p>
+
+    <form action="/login" method="POST">
+
+        <label>Username</label>
+        <input type="text" name="username"
+               placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    {% if error %}
+        <p class="message">{{ error }}</p>
+    {% endif %}
+
+    <div class="footer">
+        Smart Expense Tracker with Budget Alert
+    </div>
+
+</div>
+
+</body>
+</html>
