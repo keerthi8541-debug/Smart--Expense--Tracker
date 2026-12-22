@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Expenses - SmartTrack</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f2fc;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            overflow-x: auto;
+        }
+        h1 { color: #4932a8; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th {
+            background: #6045c5;
+            color: white;
+        }
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        tr:hover { background: #f4f0ff; }
+        a {
+            color: #6045c5;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📋 View All Expenses</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Payment Method</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for expense in expenses %}
+            <tr>
+                <td>{{ expense.id }}</td>
+                <td>₹ {{ expense.amount }}</td>
+                <td>{{ expense.category }}</td>
+                <td>{{ expense.date }}</td>
+                <td>{{ expense.payment_method }}</td>
+                <td>{{ expense.description }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">No Expenses Found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a> href="{{ url_for('dashboard') }}>"← Back to Dashboard</a></p>
+
+</div>
+
+</body>
+</html>

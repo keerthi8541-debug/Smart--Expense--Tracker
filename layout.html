@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Smart Expense Tracker{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            min-height: 100vh;
+            color: #263859;
+        }
+
+        header {
+            background: linear-gradient(120deg, #1565c0, #3949ab, #7e57c2);
+            color: white;
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        nav {
+            background: white;
+            padding: 18px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            box-shadow: 0 3px 12px #ccd5e5;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263b80;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #7e57c2;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(50,70,120,0.12);
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .summary-card {
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px #ccd5e5;
+        }
+
+        .blue { background: linear-gradient(135deg,#1976d2,#42a5f5); }
+        .purple { background: linear-gradient(135deg,#673ab7,#9575cd); }
+        .green { background: linear-gradient(135deg,#00897b,#4db6ac); }
+        .orange { background: linear-gradient(135deg,#ef6c00,#ffb74d); }
+
+        .summary-card h3 {
+            margin-top: 0;
+        }
+
+        .summary-card p {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0 18px;
+            border: 1px solid #c5cae9;
+            border-radius: 8px;
+        }
+
+        button {
+            background: linear-gradient(120deg,#1565c0,#7e57c2);
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #283d82;
+            color: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #283d82;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        @media(max-width:600px) {
+            nav { gap: 15px; }
+            .container { padding: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Expense Tracker</h1>
+    <p>Manage Your Money Smartly</p>
+</header>
+
+<nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('add_expense') }}">Add Expense</a>
+    <a href="{{ url_for('view_expense') }}">View Expense</a>
+    <a href="{{ url_for('budget') }}">Budget</a>
+    <a href="{{ url_for('report') }}">Report</a>
+    <a href="{{ url_for('settings') }}">Settings</a>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

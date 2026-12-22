@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - SmartTrack</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #f3f2fc;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+        }
+
+        h1 {
+            color: #4932a8;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #0001;
+        }
+
+        h2 {
+            color: #4932a8;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 13px 25px;
+            margin-top: 22px;
+            background: #6045c5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #38228e;
+        }
+
+        .back {
+            color: #6045c5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            color: green;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>⚙️ Account Settings</h1>
+
+    <div class="card">
+
+        <h2>👤 Profile Settings</h2>
+
+        <form action="/settings" method="POST">
+
+            <label>Username</label>
+            <input type="text" name="username"
+                   value="{{ username }}" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   value="{{ email }}">
+
+            <button type="submit">Save Profile</button>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>🔐 Change Password</h2>
+
+        <form action="/change-password" method="POST">
+
+            <label>Current Password</label>
+            <input type="password" name="current_password"
+                   required>
+
+            <label>New Password</label>
+            <input type="password" name="new_password"
+                   minlength="8" required>
+
+            <label>Confirm New Password</label>
+            <input type="password" name="confirm_password"
+                   minlength="8" required>
+
+            <button type="submit">Update Password</button>
+
+        </form>
+
+    </div>
+
+    <p>
+        <a href="/" class="back">
+            ← Back to Dashboard
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

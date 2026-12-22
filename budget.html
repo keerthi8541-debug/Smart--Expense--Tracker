@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+
+{% block title %}Budget Management{% endblock %}
+
+{% block content %}
+
+<h1>💰 Budget Management</h1>
+<p>Plan your monthly budget and manage expenses.</p>
+
+<div class="cards">
+
+    <div class="summary-card blue">
+        <h3>💵 Total Budget</h3>
+        <p>₹{{ total_budget|default(0) }}</p>
+    </div>
+
+    <div class="summary-card purple">
+        <h3>💳 Total Expenses</h3>
+        <p>₹{{ total_expenses|default(0) }}</p>
+    </div>
+
+    <div class="summary-card green">
+        <h3>💚 Remaining Budget</h3>
+        <p>₹{{ remaining_budget|default(0) }}</p>
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>🎯 Set Monthly Budget</h2>
+
+    <form action="{{ url_for('budget') }}" method="POST">
+
+        <label>Enter Monthly Budget Amount</label>
+
+        <input type="number"
+               name="budget"
+               placeholder="Enter Amount (₹)"
+               min="1"
+               required>
+
+        <button type="submit">Save Budget</button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>📊 Budget Overview</h2>
+
+    <p>Remaining Amount: ₹{{ remaining_budget|default(0) }}</p>
+
+    {% if total_budget|default(0)|float > 0 %}
+    <div style="background:#e0e0e0;height:18px;border-radius:20px;overflow:hidden;">
+        <div style="background:linear-gradient(90deg,#1976d2,#7e57c2);height:18px;width:{{ [((total_expenses|default(0)|float / total_budget|float) * 100), 100]|min }}%;"></div>
+    </div>
+    {% else %}
+    <p>Please set your budget to view progress.</p>
+    {% endif %}
+
+</div>
+
+<a href="{{ url_for('dashboard') }}" class="back">← Back to Dashboard</a>
+
+{% endblock %}
